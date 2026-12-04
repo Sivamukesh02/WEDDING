@@ -1,0 +1,150 @@
+.cont1,
+.cont1 * {
+    box-sizing: border-box;
+}
+
+/* ===== SECTION ===== */
+.cont1 {
+    width: 100%;
+    padding: 80px 60px;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+/* ===== HEADING ===== */
+.cont1-heading {
+    margin: 0 0 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 3.4vw, 56px);
+    font-weight: 800;
+    text-align: center;
+}
+
+/* logo before heading */
+.heading-logo {
+    height: clamp(50px, 5vw, 80px);
+    width: auto;
+}
+
+.heading-plain {
+    color: #4a0d12;
+}
+
+.heading-box {
+    padding: 4px 22px 8px;
+    border-radius: 10px;
+    background: #4a0d12;
+    color: #f8ecd2;
+}
+
+/* ===== CARDS GRID - 4 cards in one line ===== */
+.cont1-grid {
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+/* wrapper (AOS works on this, hover works on the card inside) */
+.cont1-item {
+    width: 100%;
+}
+
+/* single card - taller now */
+.cont1-card {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    overflow: hidden;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(74, 13, 18, 0.18);
+    transition: 0.3s;
+}
+
+.cont1-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 14px 28px rgba(74, 13, 18, 0.22);
+}
+
+.card-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.cont1-card:hover .card-image {
+    transform: scale(1.08);
+}
+
+.card-name-box {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    padding: 14px 10px;
+    text-align: center;
+    background: rgba(74, 13, 18, 0.6);
+}
+
+.card-name {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #f8ecd2;
+}
+
+@media (max-width: 1100px) {
+    .cont1 {
+        padding: 70px 30px;
+    }
+
+    .cont1-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+    }
+}
+
+/* ===== TABLET (below 800px) - 2 cards ===== */
+@media (max-width: 800px) {
+    .cont1 {
+        padding: 55px 20px;
+    }
+
+    .cont1-heading {
+        margin-bottom: 35px;
+    }
+
+    .cont1-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .cont1-card {
+        height: 280px;
+    }
+
+    .card-name {
+        font-size: 18px;
+    }
+}
+
+/* ===== SMALL MOBILE (below 440px) - 1 card ===== */
+@media (max-width: 440px) {
+    .cont1-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cont1-card {
+        height: 320px;
+    }
+}

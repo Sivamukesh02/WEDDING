@@ -1,0 +1,411 @@
+/* ===== COLOURS USED =====
+   deep maroon  : #4a0d12
+   golden sandal: #e6c58a
+   cream        : #f8ecd2
+*/
+
+/* stop padding from making the page wider */
+.cont3,
+.cont3 *,
+.works,
+.works * {
+    box-sizing: border-box;
+}
+
+/* ===== FIND YOUR LIFE PARTNER SECTION ===== */
+.cont3 {
+    position: relative;
+    width: 100%;
+    display: flex;
+    /* image and content get the same height */
+    align-items: stretch;
+    /* white space between image and content */
+    gap: 30px;
+    /* white space on top and bottom of the section */
+    padding: 70px 0;
+    background: #ffffff;
+    /* this stops AOS from making the page scroll sideways */
+    overflow: hidden;
+}
+
+/* image - touches the left screen edge, round corners only on the center side */
+.cont3-image-box {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    border-radius: 0 24px 24px 0;
+}
+
+.cont3-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.6s;
+}
+
+/* zoom when mouse is on the image */
+.cont3-image-box:hover .cont3-image {
+    transform: scale(1.1);
+}
+
+/* maroon content - right side, touches the screen edge */
+.cont3-panel {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 50%;
+    padding: 60px;
+    background: #4a0d12;
+    /* round only the center side (left), right side touches the screen */
+    border-radius: 40px 0 0 40px;
+}
+
+/* heading */
+.cont3-heading {
+    margin: 0 0 14px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 3vw, 52px);
+    font-weight: 800;
+    line-height: 1.2;
+    color: #f8ecd2;
+}
+
+.heading-gold {
+    color: #e6c58a;
+}
+
+/* 2 line content */
+.cont3-text {
+    margin: 0 0 26px;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(14px, 1.1vw, 17px);
+    line-height: 1.7;
+    color: #f8ecd2;
+}
+
+/* bride / groom buttons */
+.gender-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 26px;
+}
+
+.gender-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border: 2px solid #e6c58a;
+    border-radius: 40px;
+    background: transparent;
+    color: #f8ecd2;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gender-btn:hover {
+    background: rgba(230, 197, 138, 0.25);
+}
+
+/* selected button */
+.gender-active {
+    background: #e6c58a;
+    color: #4a0d12;
+}
+
+.gender-active:hover {
+    background: #e6c58a;
+}
+
+/* form - 2 boxes in one line */
+.cont3-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+/* last box takes full width */
+.form-full {
+    grid-column: 1 / -1;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 7px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #e6c58a;
+}
+
+.form-select {
+    width: 100%;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    background: #f8ecd2;
+    color: #4a0d12;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.form-select:focus {
+    box-shadow: 0 0 0 2px #e6c58a;
+}
+
+/* visit matrimony page link */
+.visit-link {
+    margin-top: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    color: #e6c58a;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(15px, 1.2vw, 19px);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.visit-arrow {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e6c58a;
+    color: #4a0d12;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.visit-link:hover .visit-arrow {
+    transform: translateX(8px);
+}
+
+/* ===== HOW IT WORKS SECTION ===== */
+.works {
+    width: 100%;
+    padding: 80px 60px;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.works-heading {
+    margin: 0 0 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 3.4vw, 56px);
+    font-weight: 800;
+    text-align: center;
+}
+
+.works-logo {
+    height: clamp(50px, 5vw, 80px);
+    width: auto;
+}
+
+.works-plain {
+    color: #4a0d12;
+}
+
+.works-box {
+    padding: 4px 22px 8px;
+    border-radius: 10px;
+    background: #4a0d12;
+    color: #f8ecd2;
+}
+
+/* ===== 6 CARDS - one below another, full width ===== */
+.works-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* wrapper (AOS works on this, hover works on the card inside) */
+.works-item {
+    width: 100%;
+}
+
+.works-card {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 28px 40px;
+    border-radius: 16px;
+    border: 1px solid rgba(230, 197, 138, 0.8);
+    box-shadow: 0 6px 18px rgba(74, 13, 18, 0.15);
+    transition: 0.3s;
+}
+
+.works-card:hover {
+    transform: translateY(-5px);
+}
+
+/* left - icon and heading */
+.works-left {
+    flex: 0 0 32%;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.works-icon {
+    flex-shrink: 0;
+    width: 62px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 25px;
+}
+
+.works-title {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 1.7vw, 28px);
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+/* the | line between heading and content */
+.works-divider {
+    align-self: stretch;
+    width: 2px;
+    margin: 0 36px;
+}
+
+/* right - 3 line content */
+.works-text {
+    flex: 1;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(14px, 1.1vw, 17px);
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+/* card 1, 3, 5 - maroon background, cream font */
+.works-dark {
+    background: #4a0d12;
+}
+
+.works-dark .works-icon {
+    background: #e6c58a;
+    color: #4a0d12;
+}
+
+.works-dark .works-title,
+.works-dark .works-text {
+    color: #f8ecd2;
+}
+
+.works-dark .works-divider {
+    background: #e6c58a;
+}
+
+.works-light {
+    background: #f8ecd2;
+}
+
+.works-light .works-icon {
+    background: #4a0d12;
+    color: #f8ecd2;
+}
+
+.works-light .works-title,
+.works-light .works-text {
+    color: #4a0d12;
+}
+
+.works-light .works-divider {
+    background: #4a0d12;
+}
+
+/* ===== TABLET + MOBILE (below 900px) ===== */
+@media (max-width: 900px) {
+    /* image on top, content below */
+    .cont3 {
+        flex-direction: column;
+        gap: 25px;
+        padding: 40px 0 0;
+    }
+
+    .cont3-image-box {
+        flex: none;
+        height: 300px;
+        border-radius: 0 0 24px 24px;
+    }
+
+    .cont3-panel {
+        flex: none;
+        width: 100%;
+        margin-left: 0;
+        padding: 45px 24px 50px;
+        border-radius: 35px 35px 0 0;
+    }
+
+    .works {
+        padding: 55px 20px;
+    }
+
+    .works-heading {
+        margin-bottom: 32px;
+    }
+
+    .works-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px 22px;
+    }
+
+    .works-left {
+        flex: none;
+    }
+
+    .works-divider {
+        align-self: auto;
+        width: 100%;
+        height: 2px;
+        margin: 16px 0;
+    }
+}
+
+/* ===== SMALL MOBILE (below 560px) ===== */
+@media (max-width: 560px) {
+    .cont3-form {
+        grid-template-columns: 1fr;
+    }
+
+    .cont3-image-box {
+        height: 240px;
+    }
+
+    .gender-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .works-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 21px;
+    }
+}

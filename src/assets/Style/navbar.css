@@ -1,0 +1,341 @@
+/* ===== COLOURS USED =====
+   deep maroon  : #4a0d12
+   dark maroon  : #2d070a
+   golden sandal: #e6c58a
+   light sandal : #f5e6c8
+*/
+
+/* stop padding from making the page wider */
+.navbar,
+.navbar *,
+.portal,
+.portal * {
+    box-sizing: border-box;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 12px 40px;
+    background: #4a0d12;
+    border-bottom: 1px solid rgba(230, 197, 138, 0.3);
+}
+
+/* logo + name */
+.logo-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.logo-img {
+    height: 50px;
+    width: auto;
+}
+
+.logo-name {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #e6c58a;
+}
+
+/* search bar (margin-left gives the gap after the name) */
+.search-box {
+    flex: 1;
+    max-width: 480px;
+    margin-left: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border-radius: 30px;
+    background: rgba(245, 230, 200, 0.12);
+    border: 1px solid rgba(230, 197, 138, 0.4);
+}
+
+.search-icon {
+    flex-shrink: 0;
+    font-size: 15px;
+    color: #e6c58a;
+}
+
+.search-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #f5e6c8;
+}
+
+.search-input::placeholder {
+    color: rgba(245, 230, 200, 0.7);
+}
+
+/* right corner button (margin-left auto pushes it to the right) */
+.login-btn {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 24px;
+    border: none;
+    border-radius: 30px;
+    background: #e6c58a;
+    color: #4a0d12;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: #f5e6c8;
+}
+
+/* ===== LOGIN PORTAL PAGE ===== */
+.portal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 500;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: linear-gradient(160deg, #2d070a, #4a0d12);
+}
+
+/* top bar inside portal */
+.portal-top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 40px;
+    border-bottom: 1px solid rgba(230, 197, 138, 0.3);
+}
+
+.portal-body {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 50px 20px 60px;
+}
+
+.portal-heading {
+    margin: 0 0 40px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 800;
+    color: #f5e6c8;
+}
+
+/* two cards side by side */
+.portal-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+/* single card */
+.portal-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #2d070a;
+    border: 1px solid rgba(230, 197, 138, 0.3);
+}
+
+/* card background image - light and transparent */
+.card-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.25;
+}
+
+.card-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 35px 28px;
+    text-align: center;
+}
+
+/* small label on top of card */
+.card-badge {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #f5e6c8;
+}
+
+.user-badge {
+    background: rgba(163, 25, 26, 0.6);
+}
+
+.vendor-badge {
+    background: rgba(230, 197, 138, 0.25);
+}
+
+/* icon box */
+.card-icon {
+    width: 60px;
+    height: 60px;
+    margin: 22px 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    font-size: 26px;
+}
+
+.user-icon {
+    background: #a3191a;
+    color: #f5e6c8;
+}
+
+.vendor-icon {
+    background: #e6c58a;
+    color: #4a0d12;
+}
+
+.card-title {
+    margin: 0 0 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #f5e6c8;
+}
+
+.card-text {
+    margin: 0 0 28px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(245, 230, 200, 0.85);
+}
+
+/* card buttons */
+.card-btn {
+    width: 100%;
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.user-btn {
+    background: #a3191a;
+    color: #f5e6c8;
+}
+
+.user-btn:hover {
+    background: #c42224;
+}
+
+.vendor-btn {
+    background: #e6c58a;
+    color: #4a0d12;
+}
+
+.vendor-btn:hover {
+    background: #f5e6c8;
+}
+
+.btn-icon {
+    font-size: 14px;
+}
+
+/* ===== TABLET ===== */
+@media (max-width: 900px) {
+    .navbar {
+        padding: 12px 20px;
+    }
+
+    .search-box {
+        margin-left: 25px;
+    }
+
+    .portal-top {
+        padding: 12px 20px;
+    }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    /* search bar goes to the next line */
+    .navbar {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px 16px;
+    }
+
+    .search-box {
+        order: 3;
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+    }
+
+    .logo-img {
+        height: 40px;
+    }
+
+    .logo-name {
+        font-size: 20px;
+    }
+
+    .login-btn {
+        padding: 9px 16px;
+        font-size: 13px;
+    }
+
+    .portal-top {
+        padding: 10px 16px;
+    }
+
+    .portal-body {
+        padding: 35px 16px 50px;
+    }
+
+    .portal-heading {
+        font-size: 28px;
+        margin-bottom: 28px;
+    }
+
+    /* cards one below another */
+    .portal-cards {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+}
